@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -5,38 +6,84 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>选择下载版本</title>
     <style>
-        body{font-family:system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;background:#0d1117;color:#e6edf3}
-        .box{text-align:center;max-width:320px;padding:24px}
-        h1{font-size:1.2rem;margin:0 0 6px}
-        p{color:#8b949e;font-size:.85rem;margin:0}
-        .btns{display:flex;flex-direction:column;gap:12px;margin-top:22px}
-        a.btn{display:block;padding:14px;border-radius:10px;background:#238636;color:#fff;text-decoration:none;font-weight:600}
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background: #0d1117;
+            color: #e6edf3;
+        }
+        .box {
+            text-align: center;
+            max-width: 320px;
+            padding: 24px;
+        }
+        h1 {
+            font-size: 1.2rem;
+            margin: 0 0 6px;
+        }
+        p {
+            color: #8b949e;
+            font-size: .85rem;
+            margin: 0;
+        }
+        .btns {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 22px;
+        }
+        a.btn {
+            display: block;
+            padding: 14px;
+            border-radius: 10px;
+            background: #238636;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+        }
     </style>
 </head>
 <body>
     <div class="box">
         <h1 id="msg">请选择下载版本</h1>
         <p>点击按钮即开始下载</p>
+
         <div class="btns">
             <a class="btn" id="btn-7" href="#">下载 7.apk</a>
+            <a class="btn" id="btn-8" href="#">下载 8.apk</a>
         </div>
     </div>
 
     <script>
         const BASE = "https://github.com/jhfdxvbjjgddcbb/jhfdxvbjjgddcbb.github.io/releases/download/";
 
-        const FILE = "7.apk";
+        const FILES = {
+            "7": "7.apk",
+            "8": "8.apk"
+        };
 
-        const url = () => BASE + "7/" + FILE;
         const v = new URLSearchParams(location.search).get("v");
 
-        document.getElementById("btn-7").href = url();
+        Object.keys(FILES).forEach(version => {
+            const file = FILES[version];
+            const url = BASE + version + "/" + file;
 
-        // 带 ?v=7 参数时自动下载
-        if (v === "7") {
+            document.getElementById("btn-" + version).href = url;
+        });
+
+        // 带 ?v=7 或 ?v=8 参数时自动下载
+        if (FILES[v]) {
+            const file = FILES[v];
+            const url = BASE + v + "/" + file;
+
             document.getElementById("msg").textContent =
-                "Downloading " + FILE + "...";
-            window.location.href = url();
+                "Downloading " + file + "...";
+
+            window.location.href = url;
         }
     </script>
 </body>
